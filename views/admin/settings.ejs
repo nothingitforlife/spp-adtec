@@ -1,0 +1,22 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="max-w-3xl mx-auto space-y-6">
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Tetapan Sistem</h3>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <form method="POST" action="/admin/settings">
+      <div class="space-y-4">
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Kolej</label><input type="text" name="college_name" value="${settings.find(s=>s.key==='college_name')?.value||'ADTEC JTM Kampus Kuala Langat'}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alamat</label><textarea name="college_address" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${settings.find(s=>s.key==='college_address')?.value||''}</textarea></div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Telefon</label><input type="text" name="college_phone" value="${settings.find(s=>s.key==='college_phone')?.value||''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Emel</label><input type="email" name="college_email" value="${settings.find(s=>s.key==='college_email')?.value||''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Session Timeout (minit)</label><input type="number" name="session_timeout" value="${settings.find(s=>s.key==='session_timeout')?.value||'30'}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Maks Saiz Fail (MB)</label><input type="number" name="max_file_size" value="${settings.find(s=>s.key==='max_file_size')?.value||'10'}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        </div>
+      </div>
+      <button type="submit" class="mt-6 bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>Simpan Tetapan</button>
+    </form>
+  </div>
+</div>
+` }) %>

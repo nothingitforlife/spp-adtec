@@ -1,0 +1,9 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Kelas Saya</h3>
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+    ${classes.map(c => '<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700"><div class="flex items-center gap-3 mb-3"><div class="w-12 h-12 bg-adtec-100 rounded-xl flex items-center justify-center"><i class="fas fa-school text-adtec-500 text-xl"></i></div><div><p class="font-semibold text-gray-800 dark:text-white">' + c.class_name + '</p><p class="text-xs text-gray-500">' + c.code + '</p></div></div><p class="text-sm text-gray-600 dark:text-gray-300">' + (c.program_name||'-') + '</p><div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 dark:border-gray-700"><span class="text-xs text-gray-500"><i class="fas fa-users mr-1"></i>' + c.student_count + ' pelajar</span><span class="text-xs text-gray-500">Sem ' + (c.semester||'-') + '</span></div><p class="text-xs text-gray-500 mt-2"><i class="fas fa-book mr-1"></i>' + (c.my_subjects||'Tiada subjek') + '</p></div>').join('')}
+    ${classes.length === 0 ? '<div class="col-span-full bg-white dark:bg-gray-800 rounded-xl p-8 text-center text-gray-500">Tiada kelas ditetapkan</div>' : ''}
+  </div>
+</div>
+` }) %>

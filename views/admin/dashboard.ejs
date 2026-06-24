@@ -1,0 +1,118 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Jumlah Pelajar</p>
+          <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${stats.students}</p>
+        </div>
+        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+          <i class="fas fa-user-graduate text-blue-500 text-xl"></i>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Pensyarah</p>
+          <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${stats.lecturers}</p>
+        </div>
+        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
+          <i class="fas fa-chalkboard-teacher text-green-500 text-xl"></i>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Program Aktif</p>
+          <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${stats.programs}</p>
+        </div>
+        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+          <i class="fas fa-book text-purple-500 text-xl"></i>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Purata PNGK</p>
+          <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${parseFloat(stats.avgCgpa).toFixed(2)}</p>
+        </div>
+        <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center">
+          <i class="fas fa-chart-line text-amber-500 text-xl"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 dark:text-gray-400 uppercase">Subjek</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${stats.subjects}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 dark:text-gray-400 uppercase">Kelas</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${stats.classes}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 dark:text-gray-400 uppercase">Pengumuman</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${stats.announcements}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 dark:text-gray-400 uppercase">Kehadiran Bulanan</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${parseFloat(stats.attendance).toFixed(1)}%</p>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-chart-pie mr-2 text-adtec-500"></i>Taburan Gred</h3>
+      <div class="space-y-2">
+        ${gradeDistribution.map(g => {
+          const maxCount = Math.max(...gradeDistribution.map(x => x.count), 1);
+          const pct = (g.count / maxCount * 100).toFixed(0);
+          const colors = {'A+':'bg-green-500','A':'bg-green-400','A-':'bg-lime-400','B+':'bg-blue-400','B':'bg-blue-300','B-':'bg-cyan-400','C+':'bg-yellow-400','C':'bg-yellow-500','C-':'bg-orange-400','D':'bg-orange-500','F':'bg-red-500'};
+          return '<div class="flex items-center gap-3"><span class="w-8 text-xs font-bold text-gray-600 dark:text-gray-300">' + g.grade + '</span><div class="flex-1 bg-gray-100 dark:bg-gray-700 rounded-full h-5"><div class="' + (colors[g.grade]||'bg-gray-400') + ' h-5 rounded-full flex items-center justify-end pr-2" style="width:' + pct + '%"><span class="text-xs text-white font-medium">' + g.count + '</span></div></div></div>';
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-bullhorn mr-2 text-adtec-500"></i>Pengumuman Terkini</h3>
+      <div class="space-y-3">
+        ${recentAnnouncements.length > 0 ? recentAnnouncements.map(a => {
+          const typeColors = {'Umum':'bg-gray-100 text-gray-700','Notis':'bg-blue-100 text-blue-700','Memo':'bg-purple-100 text-purple-700','Penting':'bg-red-100 text-red-700','Kecemasan':'bg-red-200 text-red-800'};
+          return '<div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg"><div class="flex items-center gap-2 mb-1"><span class="px-2 py-0.5 rounded text-xs font-medium ' + (typeColors[a.type]||'bg-gray-100 text-gray-700') + '">' + a.type + '</span><span class="text-xs text-gray-400">' + (a.created_at||'').split('T')[0] + '</span></div><p class="text-sm font-medium text-gray-800 dark:text-white">' + a.title + '</p><p class="text-xs text-gray-500 mt-1 line-clamp-2">' + (a.content||'').substring(0,100) + '</p></div>';
+        }).join('') : '<p class="text-sm text-gray-500 text-center py-4">Tiada pengumuman</p>'}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Students -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-semibold text-gray-800 dark:text-white"><i class="fas fa-user-graduate mr-2 text-adtec-500"></i>Pelajar Terkini</h3>
+      <a href="/admin/students" class="text-sm text-adtec-500 hover:underline">Lihat Semua</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b border-gray-200 dark:border-gray-700">
+          <th class="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">NDP</th>
+          <th class="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Nama</th>
+          <th class="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Program</th>
+          <th class="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Semester</th>
+          <th class="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">PNGK</th>
+          <th class="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Status</th>
+        </tr></thead>
+        <tbody>
+          ${recentStudents.map(s => '<tr class="border-b border-gray-100 dark:border-gray-700/50"><td class="py-2 px-3 font-mono text-xs">' + (s.ndp||'-') + '</td><td class="py-2 px-3">' + (s.full_name||'-') + '</td><td class="py-2 px-3 text-gray-500">' + (s.program_name||'-') + '</td><td class="py-2 px-3">' + (s.semester||'-') + '</td><td class="py-2 px-3 font-medium">' + (s.cgpa ? s.cgpa.toFixed(2) : '-') + '</td><td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-xs ' + (s.status==='Aktif'?'bg-green-100 text-green-700':'bg-gray-100 text-gray-600') + '">' + (s.status||'-') + '</span></td></tr>').join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+` }) %>

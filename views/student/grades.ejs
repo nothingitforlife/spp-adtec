@@ -1,0 +1,18 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Keputusan Peperiksaan</h3>
+    <div class="text-right">
+      <p class="text-sm text-gray-500">PNGK Kumulatif</p>
+      <p class="text-3xl font-bold ${parseFloat(cgpa)>=3?'text-green-600':parseFloat(cgpa)>=2?'text-yellow-600':'text-red-600'}">${cgpa}</p>
+    </div>
+  </div>
+
+  ${Object.keys(semesterData).sort().map(sem => {
+    const data = semesterData[sem];
+    return '<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden"><div class="p-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between"><h4 class="font-semibold text-gray-800 dark:text-white"><i class="fas fa-book mr-2 text-adtec-500"></i>Semester ' + sem + '</h4><div class="flex items-center gap-4"><div class="text-right"><p class="text-xs text-gray-500">PNGS</p><p class="text-lg font-bold text-adtec-500">' + data.gpa + '</p></div><a href="/student/grades/slip/' + sem + '" target="_blank" class="text-sm text-adtec-500 hover:underline"><i class="fas fa-print mr-1"></i>Slip</a><a href="/student/grades/pdf/' + sem + '" class="text-sm text-adtec-500 hover:underline"><i class="fas fa-file-pdf mr-1"></i>PDF</a></div></div><div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-gray-50 dark:bg-gray-700/50"><tr><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Kod</th><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Subjek</th><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Kredit</th><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Markah</th><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Gred</th><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Mata</th><th class="text-left py-2 px-4 text-xs font-medium text-gray-500 uppercase">Status</th></tr></thead><tbody>' + data.grades.map(g => '<tr class="border-b border-gray-100 dark:border-gray-700/50"><td class="py-2 px-4 font-mono text-xs">' + g.subject_code + '</td><td class="py-2 px-4 font-medium text-gray-800 dark:text-white">' + g.subject_name + '</td><td class="py-2 px-4">' + g.credit + '</td><td class="py-2 px-4">' + g.total_mark.toFixed(1) + '</td><td class="py-2 px-4"><span class="px-2 py-0.5 rounded text-xs font-bold ' + (g.grade_point>=2?'bg-green-100 text-green-700':g.grade_point>=1?'bg-yellow-100 text-yellow-700':'bg-red-100 text-red-700') + '">' + g.grade + '</span></td><td class="py-2 px-4">' + g.grade_point.toFixed(2) + '</td><td class="py-2 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (g.grade_point>=1?'bg-green-100 text-green-700':'bg-red-100 text-red-700') + '">' + (g.grade_point>=1?'Lulus':'Gagal') + '</span></td></tr>').join('') + '</tbody></table></div></div>';
+  }).join('')}
+
+  ${Object.keys(semesterData).length === 0 ? '<div class="bg-white dark:bg-gray-800 rounded-xl p-8 text-center text-gray-500">Tiada keputusan peperiksaan tersedia</div>' : ''}
+</div>
+` }) %>

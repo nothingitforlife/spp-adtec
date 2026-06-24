@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: spp-adtec
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,21 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="max-w-3xl mx-auto">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-6">${subject ? 'Kemaskini Subjek' : 'Tambah Subjek'}</h3>
+    <form method="POST" action="${subject ? '/admin/subjects/edit/' + subject.id : '/admin/subjects/add'}">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kod Subjek *</label><input type="text" name="code" value="${subject ? subject.code : ''}" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Subjek *</label><input type="text" name="name" value="${subject ? subject.name : ''}" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kredit *</label><input type="number" name="credit" value="${subject ? subject.credit : 3}" min="1" max="6" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester *</label><select name="semester" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${[1,2,3,4,5,6].map(s => '<option value="' + s + '" ' + (subject && subject.semester==s?'selected':'') + '>Semester ' + s + '</option>').join('')}</select></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Program</label><select name="program_id" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">-- Semua --</option>${programs.map(p => '<option value="' + p.id + '" ' + (subject && subject.program_id==p.id?'selected':'') + '>' + p.name + '</option>').join('')}</select></div>
+        <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Keterangan</label><textarea name="description" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${subject ? subject.description : ''}</textarea></div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>Simpan</button>
+        <a href="/admin/subjects" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+` }) %>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ms" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | SPP-ADTEC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            adtec: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#1e40af',600:'#1e3a8a',700:'#1e3370',800:'#172554',900:'#0f172a' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    [x-cloak] { display: none !important; }
+    .sidebar-link.active { background: rgba(255,255,255,0.15); border-right: 3px solid white; }
+  </style>
+</head>
+<body class="h-full bg-gray-50 dark:bg-gray-900" x-data="{ sidebarOpen: false, darkMode: localStorage.getItem('darkMode') === 'true' }" :class="{ 'dark': darkMode }">
+  <% if (currentUser) { %>
+  <div class="min-h-full flex">
+    <!-- Sidebar -->
+    <div x-show="sidebarOpen" class="fixed inset-0 z-30 lg:hidden" @click="sidebarOpen = false" x-cloak>
+      <div class="fixed inset-0 bg-black/50"></div>
+    </div>
+
+    <aside class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-adtec-500 to-adtec-800 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-200"
+           :class="{ '-translate-x-0': sidebarOpen }">
+      <div class="flex items-center gap-3 px-5 py-5 border-b border-white/20">
+        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+          <i class="fas fa-graduation-cap text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-sm leading-tight">SPP-ADTEC</h1>
+          <p class="text-xs text-white/70">Kampus Kuala Langat</p>
+        </div>
+      </div>
+
+      <nav class="mt-4 px-3 space-y-1 overflow-y-auto max-h-[calc(100vh-200px)]">
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/admin" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</a>
+          <a href="/admin/students" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-user-graduate w-5"></i> Pelajar</a>
+          <a href="/admin/lecturers" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-chalkboard-teacher w-5"></i> Pensyarah</a>
+          <a href="/admin/supervisors" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-user-tie w-5"></i> Penyelia</a>
+          <a href="/admin/programs" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-book w-5"></i> Program</a>
+          <a href="/admin/subjects" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-bookmark w-5"></i> Subjek</a>
+          <a href="/admin/classes" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-school w-5"></i> Kelas</a>
+          <a href="/admin/schedules" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-calendar-alt w-5"></i> Jadual</a>
+          <a href="/admin/semesters" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-calendar w-5"></i> Semester</a>
+          <a href="/admin/announcements" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-bullhorn w-5"></i> Pengumuman</a>
+          <a href="/admin/reports" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-chart-bar w-5"></i> Laporan</a>
+          <a href="/admin/helpdesk" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-headset w-5"></i> Helpdesk</a>
+          <a href="/admin/audit-logs" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-history w-5"></i> Log Audit</a>
+          <a href="/admin/settings" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-cog w-5"></i> Tetapan</a>
+        <% } else if (currentUser.role === 'student') { %>
+          <a href="/student" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</a>
+          <a href="/student/profile" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-user w-5"></i> Profil</a>
+          <a href="/student/grades" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-file-alt w-5"></i> Keputusan</a>
+          <a href="/student/schedule" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-calendar-alt w-5"></i> Jadual</a>
+          <a href="/student/attendance" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-clipboard-check w-5"></i> Kehadiran</a>
+          <a href="/student/announcements" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-bullhorn w-5"></i> Pengumuman</a>
+          <a href="/student/materials" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-folder-open w-5"></i> Bahan</a>
+          <a href="/student/course-registration" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-clipboard-list w-5"></i> Daftar Kursus</a>
+          <a href="/student/documents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-file-download w-5"></i> Dokumen</a>
+          <a href="/student/helpdesk" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-headset w-5"></i> Helpdesk</a>
+        <% } else if (currentUser.role === 'lecturer') { %>
+          <a href="/lecturer" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</a>
+          <a href="/lecturer/profile" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-user w-5"></i> Profil</a>
+          <a href="/lecturer/classes" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-school w-5"></i> Kelas</a>
+          <a href="/lecturer/schedule" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-calendar-alt w-5"></i> Jadual</a>
+          <a href="/lecturer/materials" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-folder-open w-5"></i> Bahan</a>
+        <% } else if (currentUser.role === 'supervisor') { %>
+          <a href="/supervisor" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</a>
+        <% } %>
+      </nav>
+
+      <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/20">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-sm">
+          <i class="fas fa-sign-out-alt w-5"></i> Log Keluar
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 lg:ml-64">
+      <!-- Top Bar -->
+      <header class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 sticky top-0 z-20">
+        <div class="flex items-center justify-between px-4 py-3">
+          <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-gray-500 hover:text-gray-700 dark:text-gray-300">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-white"><%= title %></h2>
+          <div class="flex items-center gap-4">
+            <button @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)" class="text-gray-500 hover:text-gray-700 dark:text-gray-300">
+              <i class="fas" :class="darkMode ? 'fa-sun' : 'fa-moon'"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 bg-adtec-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                <%= currentUser.fullName.charAt(0).toUpperCase() %>
+              </div>
+              <div class="hidden sm:block">
+                <p class="text-sm font-medium text-gray-700 dark:text-gray-200"><%= currentUser.fullName %></p>
+                <p class="text-xs text-gray-500 capitalize"><%= currentUser.role === 'admin' ? 'Pentadbir' : currentUser.role === 'student' ? 'Pelajar' : currentUser.role === 'lecturer' ? 'Pensyarah' : 'Penyelia' %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Alerts -->
+      <% if (success) { %>
+      <div class="mx-4 mt-4 p-4 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 rounded-lg flex items-center gap-3" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
+        <i class="fas fa-check-circle text-green-500"></i>
+        <p class="text-sm text-green-700 dark:text-green-300"><%= success %></p>
+        <button @click="show = false" class="ml-auto text-green-500"><i class="fas fa-times"></i></button>
+      </div>
+      <% } %>
+      <% if (error) { %>
+      <div class="mx-4 mt-4 p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-3" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
+        <i class="fas fa-exclamation-circle text-red-500"></i>
+        <p class="text-sm text-red-700 dark:text-red-300"><%= error %></p>
+        <button @click="show = false" class="ml-auto text-red-500"><i class="fas fa-times"></i></button>
+      </div>
+      <% } %>
+
+      <!-- Page Content -->
+      <main class="p-4 lg:p-6">
+        <%- body %>
+      </main>
+    </div>
+  </div>
+  <% } else { %>
+    <%- body %>
+  <% } %>
+</body>
+</html>

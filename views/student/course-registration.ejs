@@ -1,0 +1,13 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Pendaftaran Kursus Online</h3>
+  <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+    <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Subjek Tersedia (Semester ${student.semester})</h4>
+    <div class="grid sm:grid-cols-2 gap-3">
+      ${availableSubjects.map(s => '<div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg flex items-center justify-between"><div><p class="font-mono text-xs text-adtec-500">' + s.code + '</p><p class="text-sm font-medium text-gray-800 dark:text-white">' + s.name + '</p><p class="text-xs text-gray-500">' + s.credit + ' Kredit</p></div><form method="POST" action="/student/course-registration/register"><input type="hidden" name="subject_id" value="' + s.id + '"><button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-3 py-1.5 rounded-lg text-xs">Daftar</button></form></div>').join('')}
+      ${availableSubjects.length === 0 ? '<p class="col-span-full text-sm text-gray-500 text-center py-4">Tiada subjek tersedia untuk semester ini</p>' : ''}
+    </div>
+  </div>
+  ${registrations.length > 0 ? '<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden"><div class="p-4 border-b border-gray-100 dark:border-gray-700"><h4 class="font-semibold text-gray-800 dark:text-white">Pendaftaran Saya</h4></div><div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-gray-50 dark:bg-gray-700/50"><tr><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Kod</th><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Subjek</th><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Kredit</th><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tarikh</th></tr></thead><tbody>' + registrations.map(r => '<tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-3 px-4 font-mono text-xs">' + r.subject_code + '</td><td class="py-3 px-4">' + r.subject_name + '</td><td class="py-3 px-4">' + r.credit + '</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (r.status==='Approved'?'bg-green-100 text-green-700':r.status==='Rejected'?'bg-red-100 text-red-700':'bg-yellow-100 text-yellow-700') + '">' + r.status + '</span></td><td class="py-3 px-4 text-xs text-gray-500">' + (r.registration_date||'').split('T')[0] + '</td></tr>').join('') + '</tbody></table></div></div>' : ''}
+</div>
+` }) %>

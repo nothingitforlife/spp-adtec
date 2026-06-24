@@ -1,0 +1,39 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Jadual Kelas</h3>
+    <a href="#" onclick="window.print()" class="text-sm text-adtec-500 hover:underline"><i class="fas fa-print mr-1"></i>Cetak Jadual</a>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50">
+          <tr>
+            <th class="py-3 px-4 text-xs font-medium text-gray-500 uppercase w-20">Masa</th>
+            ${['Isnin','Selasa','Rabu','Khamis','Jumaat'].map(d => '<th class="py-3 px-4 text-xs font-medium text-gray-500 uppercase">' + d + '</th>').join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${['08:00','09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00'].map(time => {
+            const endTimes = {'08:00':'09:00','09:00':'10:00','10:00':'11:00','11:00':'12:00','12:00':'13:00','14:00':'15:00','15:00':'16:00','16:00':'17:00','17:00':'18:00'};
+            return '<tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-3 px-4 text-xs font-bold text-gray-500 text-center">' + time + '<br><span class="text-gray-400">' + endTimes[time] + '</span></td>' + ['Isnin','Selasa','Rabu','Khamis','Jumaat'].map(day => {
+              const slot = schedule.find(s => s.day === day && s.start_time <= time && s.end_time > time);
+              if (slot) {
+                const colors = {'Lecture':'bg-blue-50 border-blue-200','Tutorial':'bg-green-50 border-green-200','Practical':'bg-purple-50 border-purple-200','Lab':'bg-amber-50 border-amber-200'};
+                return '<td class="py-1 px-2"><div class="p-2 rounded border ' + (colors[slot.type]||'bg-gray-50 border-gray-200') + '"><p class="text-xs font-bold text-gray-800 dark:text-white">' + slot.subject_name + '</p><p class="text-xs text-gray-500">' + (slot.lecturer_name||'') + '</p><p class="text-xs text-gray-400">' + (slot.room||'') + '</p></div></td>';
+              }
+              return '<td class="py-3 px-2"></td>';
+            }).join('') + '</tr>';
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="flex gap-4 text-xs">
+    <span class="flex items-center gap-1"><span class="w-4 h-4 bg-blue-50 border border-blue-200 rounded"></span> Kuliah</span>
+    <span class="flex items-center gap-1"><span class="w-4 h-4 bg-green-50 border border-green-200 rounded"></span> Tutorial</span>
+    <span class="flex items-center gap-1"><span class="w-4 h-4 bg-purple-50 border border-purple-200 rounded"></span> Amali</span>
+    <span class="flex items-center gap-1"><span class="w-4 h-4 bg-amber-50 border border-amber-200 rounded"></span> Makmal</span>
+  </div>
+</div>
+` }) %>

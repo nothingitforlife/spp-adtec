@@ -1,0 +1,32 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Senarai Pelajar</h3>
+    <a href="/admin/students/add" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> Tambah Pelajar</a>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="p-4 border-b border-gray-100 dark:border-gray-700">
+      <input type="text" id="searchInput" placeholder="Cari pelajar..." class="w-full md:w-80 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white" onkeyup="filterTable()">
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm" id="dataTable">
+        <thead class="bg-gray-50 dark:bg-gray-700/50"><tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">NDP</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Nama</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Emel</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Program</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Sem</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">PNGK</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tindakan</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+          ${students.map(s => '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30"><td class="py-3 px-4 font-mono text-xs">' + (s.ndp||'-') + '</td><td class="py-3 px-4 font-medium text-gray-800 dark:text-white">' + (s.full_name||'-') + '</td><td class="py-3 px-4 text-gray-500">' + (s.email||'-') + '</td><td class="py-3 px-4">' + (s.program_name||'-') + '</td><td class="py-3 px-4">' + (s.semester||'-') + '</td><td class="py-3 px-4 font-bold">' + (s.cgpa ? s.cgpa.toFixed(2) : '-') + '</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (s.status==='Aktif'?'bg-green-100 text-green-700':'bg-gray-100 text-gray-600') + '">' + (s.status||'-') + '</span></td><td class="py-3 px-4"><div class="flex gap-2"><a href="/admin/students/edit/' + s.id + '" class="text-blue-500 hover:text-blue-700" title="Edit"><i class="fas fa-edit"></i></a><form method="POST" action="/admin/students/delete/' + s.id + '" onsubmit="return confirm(\'Padam pelajar ini?\')"><button type="submit" class="text-red-500 hover:text-red-700" title="Padam"><i class="fas fa-trash"></i></button></form></div></td></tr>').join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="p-4 border-t border-gray-100 dark:border-gray-700 text-sm text-gray-500">Jumlah: ${students.length} pelajar</div>
+  </div>
+</div>
+<script>function filterTable(){const input=document.getElementById('searchInput').toLowerCase();const rows=document.querySelectorAll('#dataTable tbody tr');rows.forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(input)?'':'none'});}</script>
+` }) %>

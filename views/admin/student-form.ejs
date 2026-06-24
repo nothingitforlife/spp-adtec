@@ -1,0 +1,89 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="max-w-3xl mx-auto">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-6">${student ? 'Kemaskini Pelajar' : 'Tambah Pelajar Baru'}</h3>
+    <form method="POST" action="${student ? '/admin/students/edit/' + student.id : '/admin/students/add'}">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">NDP *</label>
+          <input type="text" name="ndp" value="${student ? student.ndp : ''}" required ${student ? 'readonly' : ''} class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Penuh *</label>
+          <input type="text" name="full_name" value="${student ? student.full_name : ''}" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Emel</label>
+          <input type="email" name="email" value="${student ? student.email : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">No Telefon</label>
+          <input type="text" name="phone" value="${student ? student.phone : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">No Kad Pengenalan</label>
+          <input type="text" name="ic_number" value="${student ? student.ic_number : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jantina</label>
+          <select name="gender" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+            <option value="L" ${student && student.gender==='L'?'selected':''}>Lelaki</option>
+            <option value="P" ${student && student.gender==='P'?'selected':''}>Perempuan</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bangsa</label>
+          <input type="text" name="race" value="${student ? student.race : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Agama</label>
+          <input type="text" name="religion" value="${student ? student.religion : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tarikh Lahir</label>
+          <input type="date" name="date_of_birth" value="${student ? student.date_of_birth : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Program *</label>
+          <select name="program_id" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+            <option value="">-- Pilih Program --</option>
+            ${programs.map(p => '<option value="' + p.id + '" ' + (student && student.program_id==p.id?'selected':'') + '>' + p.code + ' - ' + p.name + '</option>').join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester</label>
+          <select name="semester" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+            ${[1,2,3,4,5,6].map(s => '<option value="' + s + '" ' + (student && student.semester==s?'selected':'') + '>Semester ' + s + '</option>').join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
+          <select name="status" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+            ${['Aktif','Tidak Aktif','Graduated','Suspension'].map(s => '<option value="' + s + '" ' + (student && student.status===s?'selected':'') + '>' + s + '</option>').join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tahun Kemasukan</label>
+          <input type="text" name="enrollment_year" value="${student ? student.enrollment_year : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Penjaga</label>
+          <input type="text" name="parent_name" value="${student ? student.parent_name : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alamat</label>
+          <textarea name="address" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${student ? student.address : ''}</textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">No Telefon Penjaga</label>
+          <input type="text" name="parent_phone" value="${student ? student.parent_phone : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">
+        </div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>${student ? 'Kemaskini' : 'Simpan'}</button>
+        <a href="/admin/students" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+` }) %>

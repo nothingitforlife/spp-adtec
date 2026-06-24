@@ -1,0 +1,31 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Bahan Pembelajaran</h3>
+    <button onclick="document.getElementById('uploadModal').classList.remove('hidden')" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-upload"></i> Muat Naik</button>
+  </div>
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+    ${materials.map(m => '<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 bg-adtec-100 rounded-lg flex items-center justify-center"><i class="fas fa-file-alt text-adtec-500"></i></div><div><p class="text-xs text-gray-500">' + m.subject_code + '</p><p class="text-sm font-medium text-gray-800 dark:text-white">' + m.subject_name + '</p></div></div><h4 class="font-semibold text-gray-800 dark:text-white text-sm">' + m.title + '</h4><p class="text-xs text-gray-500 mt-1">' + (m.category||'') + '</p><p class="text-xs text-gray-400 mt-1">' + (m.created_at||'').split('T')[0] + '</p></div>').join('')}
+    ${materials.length === 0 ? '<div class="col-span-full bg-white dark:bg-gray-800 rounded-xl p-8 text-center text-gray-500">Tiada bahan dimuat naik</div>' : ''}
+  </div>
+
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-lg mx-4">
+      <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Muat Naik Bahan</h4>
+      <form method="POST" action="/lecturer/materials/upload" enctype="multipart/form-data">
+        <div class="space-y-4">
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subjek *</label><select name="subject_id" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">-- Pilih --</option>${subjects.map(s => '<option value="' + s.id + '">' + s.code + ' - ' + s.name + '</option>').join('')}</select></div>
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tajuk *</label><input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Keterangan</label><textarea name="description" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></textarea></div>
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kategori</label><select name="category" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option>Nota</option><option>Slaid</option><option>Video</option><option>Soalan</option><option>Lain-lain</option></select></div>
+          <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Fail</label><input type="file" name="file" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm">Muat Naik</button>
+          <button type="button" onclick="document.getElementById('uploadModal').classList.add('hidden')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+` }) %>

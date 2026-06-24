@@ -1,0 +1,45 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4" x-data="{ showAdd: false }">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Jadual Kelas</h3>
+    <button @click="showAdd = !showAdd" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> Tambah Jadual</button>
+  </div>
+
+  <div x-show="showAdd" x-cloak class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Tambah Jadual Baru</h4>
+    <form method="POST" action="/admin/schedules/add">
+      <div class="grid md:grid-cols-3 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kelas *</label><select name="class_id" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">-- Pilih --</option>${classes.map(c => '<option value="' + c.id + '">' + c.code + ' - ' + c.name + '</option>').join('')}</select></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subjek *</label><input type="number" name="subject_id" required placeholder="ID Subjek" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pensyarah</label><input type="number" name="lecturer_id" placeholder="ID Pensyarah" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hari *</label><select name="day" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${['Isnin','Selasa','Rabu','Khamis','Jumaat'].map(d => '<option value="' + d + '">' + d + '</option>').join('')}</select></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Masa Mula *</label><input type="time" name="start_time" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Masa Tamat *</label><input type="time" name="end_time" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bilik</label><input type="text" name="room" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jenis</label><select name="type" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${['Lecture','Tutorial','Practical','Lab'].map(t => '<option value="' + t + '">' + t + '</option>').join('')}</select></div>
+      </div>
+      <button type="submit" class="mt-4 bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>Simpan</button>
+    </form>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50"><tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Hari</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Masa</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Kelas</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Subjek</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Pensyarah</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Bilik</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Jenis</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tindakan</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+          ${schedules.map(s => '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30"><td class="py-3 px-4"><span class="px-2 py-0.5 bg-adtec-100 text-adtec-700 rounded text-xs font-medium">' + s.day + '</span></td><td class="py-3 px-4 text-xs">' + s.start_time + ' - ' + s.end_time + '</td><td class="py-3 px-4">' + (s.class_name||'-') + '</td><td class="py-3 px-4 font-medium text-gray-800 dark:text-white">' + (s.subject_name||'-') + '</td><td class="py-3 px-4 text-gray-500">' + (s.lecturer_name||'-') + '</td><td class="py-3 px-4">' + (s.room||'-') + '</td><td class="py-3 px-4"><span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">' + s.type + '</span></td><td class="py-3 px-4"><form method="POST" action="/admin/schedules/delete/' + s.id + '" onsubmit="return confirm(\'Padam?\')"><button class="text-red-500"><i class="fas fa-trash"></i></button></form></td></tr>').join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+` }) %>

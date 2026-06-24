@@ -1,0 +1,24 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Helpdesk & Aduan</h3>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50"><tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tiket</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Pengguna</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Subjek</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Kategori</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Keutamaan</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tarikh</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+          ${tickets.map(t => { const prColors = {'Low':'bg-gray-100 text-gray-700','Medium':'bg-yellow-100 text-yellow-700','High':'bg-orange-100 text-orange-700','Critical':'bg-red-100 text-red-700'}; const stColors = {'Open':'bg-blue-100 text-blue-700','In Progress':'bg-yellow-100 text-yellow-700','Resolved':'bg-green-100 text-green-700','Closed':'bg-gray-100 text-gray-700'}; return '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30"><td class="py-3 px-4 font-mono text-xs">' + t.ticket_number + '</td><td class="py-3 px-4">' + (t.full_name||'-') + '</td><td class="py-3 px-4 font-medium text-gray-800 dark:text-white">' + t.subject + '</td><td class="py-3 px-4 text-xs">' + t.category + '</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (prColors[t.priority]||'bg-gray-100') + '">' + t.priority + '</span></td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (stColors[t.status]||'bg-gray-100') + '">' + t.status + '</span></td><td class="py-3 px-4 text-xs text-gray-500">' + (t.created_at||'').split('T')[0] + '</td></tr>'; }).join('')}
+        </tbody>
+      </table>
+    </div>
+    ${tickets.length === 0 ? '<div class="p-8 text-center text-gray-500 text-sm">Tiada tiket helpdesk</div>' : ''}
+  </div>
+</div>
+` }) %>

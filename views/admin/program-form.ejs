@@ -1,0 +1,21 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="max-w-3xl mx-auto">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-6">${program ? 'Kemaskini Program' : 'Tambah Program'}</h3>
+    <form method="POST" action="${program ? '/admin/programs/edit/' + program.id : '/admin/programs/add'}">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kod *</label><input type="text" name="code" value="${program ? program.code : ''}" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Program *</label><input type="text" name="name" value="${program ? program.name : ''}" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jabatan</label><input type="text" name="department" value="${program ? program.department : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tempoh (Semester)</label><input type="number" name="duration_semesters" value="${program ? program.duration_semesters : 6}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Keterangan</label><textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${program ? program.description : ''}</textarea></div>
+        ${program ? '<div class="flex items-center gap-2"><input type="checkbox" name="is_active" value="1" ' + (program.is_active?'checked':'') + '><label class="text-sm text-gray-700 dark:text-gray-300">Aktif</label></div>' : ''}
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>Simpan</button>
+        <a href="/admin/programs" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+` }) %>

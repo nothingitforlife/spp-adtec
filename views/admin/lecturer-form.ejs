@@ -1,0 +1,22 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="max-w-3xl mx-auto">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-6">${lecturer ? 'Kemaskini Pensyarah' : 'Tambah Pensyarah Baru'}</h3>
+    <form method="POST" action="${lecturer ? '/admin/lecturers/edit/' + lecturer.id : '/admin/lecturers/add'}">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">ID Staff *</label><input type="text" name="staff_id" value="${lecturer ? lecturer.staff_id : ''}" required ${lecturer ? 'readonly' : ''} class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Penuh *</label><input type="text" name="full_name" value="${lecturer ? lecturer.full_name : ''}" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Emel</label><input type="email" name="email" value="${lecturer ? lecturer.email : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">No Telefon</label><input type="text" name="phone" value="${lecturer ? lecturer.phone : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jabatan</label><input type="text" name="department" value="${lecturer ? lecturer.department : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Spesialisasi</label><input type="text" name="specialization" value="${lecturer ? lecturer.specialization : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+        <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kelayakan</label><input type="text" name="qualification" value="${lecturer ? lecturer.qualification : ''}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>${lecturer ? 'Kemaskini' : 'Simpan'}</button>
+        <a href="/admin/lecturers" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+` }) %>

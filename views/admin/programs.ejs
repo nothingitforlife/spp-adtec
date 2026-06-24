@@ -1,0 +1,27 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Program</h3>
+    <a href="/admin/programs/add" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50"><tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Kod</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Nama</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Jabatan</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tempoh</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Pelajar</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Subjek</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tindakan</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+          ${programs.map(p => '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30"><td class="py-3 px-4 font-mono text-xs font-bold">' + p.code + '</td><td class="py-3 px-4 font-medium text-gray-800 dark:text-white">' + p.name + '</td><td class="py-3 px-4 text-gray-500">' + (p.department||'-') + '</td><td class="py-3 px-4">' + p.duration_semesters + ' sem</td><td class="py-3 px-4">' + p.student_count + '</td><td class="py-3 px-4">' + p.subject_count + '</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (p.is_active?'bg-green-100 text-green-700':'bg-gray-100 text-gray-600') + '">' + (p.is_active?'Aktif':'Tidak Aktif') + '</span></td><td class="py-3 px-4"><div class="flex gap-2"><a href="/admin/programs/edit/' + p.id + '" class="text-blue-500"><i class="fas fa-edit"></i></a><form method="POST" action="/admin/programs/delete/' + p.id + '" onsubmit="return confirm(\'Padam?\')"><button class="text-red-500"><i class="fas fa-trash"></i></button></form></div></td></tr>').join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+` }) %>

@@ -1,0 +1,9 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Bahan Pembelajaran</h3>
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+    ${materials.map(m => '<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 bg-adtec-100 rounded-lg flex items-center justify-center"><i class="fas ' + (m.file_path?'fa-file-alt':'fa-link') + ' text-adtec-500"></i></div><div><p class="text-xs text-gray-500">' + m.subject_code + '</p><p class="text-sm font-medium text-gray-800 dark:text-white">' + m.subject_name + '</p></div></div><h4 class="font-semibold text-gray-800 dark:text-white text-sm">' + m.title + '</h4><p class="text-xs text-gray-500 mt-1">' + (m.description||'') + '</p><div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 dark:border-gray-700"><span class="text-xs text-gray-400">' + (m.lecturer_name||'') + '</span>${m.file_path ? '<a href="' + m.file_path + '" class="text-xs text-adtec-500 hover:underline"><i class="fas fa-download mr-1"></i>Muat Turun</a>' : ''}</div></div>').join('')}
+    ${materials.length === 0 ? '<div class="col-span-full bg-white dark:bg-gray-800 rounded-xl p-8 text-center text-gray-500">Tiada bahan pembelajaran tersedia</div>' : ''}
+  </div>
+</div>
+` }) %>

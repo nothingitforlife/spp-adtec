@@ -1,0 +1,11 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Dokumen</h3>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    ${['Slip Keputusan','Surat Pengesahan','Jadual Semester','Transkrip Akademik'].map(type => '<div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700"><div class="w-12 h-12 bg-adtec-100 rounded-xl flex items-center justify-center mb-3"><i class="fas fa-file-alt text-adtec-500 text-xl"></i></div><h4 class="font-semibold text-gray-800 dark:text-white text-sm">' + type + '</h4><p class="text-xs text-gray-500 mt-1 mb-4">Muat turun ' + type.toLowerCase() + ' anda</p><form method="POST" action="/student/documents/request"><input type="hidden" name="type" value="' + type + '"><button type="submit" class="w-full bg-adtec-500 hover:bg-adtec-600 text-white py-2 rounded-lg text-xs"><i class="fas fa-download mr-1"></i>Mohon</button></form></div>').join('')}
+  </div>
+  ${documents.length > 0 ? '<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden"><div class="p-4 border-b border-gray-100 dark:border-gray-700"><h4 class="font-semibold text-gray-800 dark:text-white">Permintaan Saya</h4></div><div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-gray-50 dark:bg-gray-700/50"><tr><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Jenis</th><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tarikh</th><th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th></tr></thead><tbody>' + documents.map(d => '<tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-3 px-4">' + d.type + '</td><td class="py-3 px-4 text-gray-500">' + (d.request_date||'').split('T')[0] + '</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ' + (d.status==='Generated'?'bg-green-100 text-green-700':d.status==='Approved'?'bg-blue-100 text-blue-700':d.status==='Rejected'?'bg-red-100 text-red-700':'bg-yellow-100 text-yellow-700') + '">' + d.status + '</span></td></tr>').join('') + '</tbody></table></div></div>' : ''}
+</div>
+` }) %>

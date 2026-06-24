@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slip Keputusan - <%= student.full_name %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-8 max-w-4xl mx-auto">
+  <div class="border-2 border-adtec-500 p-8">
+    <div class="text-center border-b-2 border-gray-300 pb-4 mb-6">
+      <h1 class="text-2xl font-bold text-adtec-700">ADTEC JTM KAMPUS KUALA LANGAT</h1>
+      <p class="text-sm text-gray-600 mt-1">Kementerian Sumber Manusia</p>
+      <h2 class="text-xl font-bold mt-3 text-gray-800">SLIP KEPUTUSAN PEPERIKSAAN</h2>
+      <p class="text-sm text-gray-600">Semester <%= semester %></p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+      <div><span class="font-semibold">Nama:</span> <%= student.full_name %></div>
+      <div><span class="font-semibold">NDP:</span> <%= student.ndp || '-' %></div>
+      <div><span class="font-semibold">Program:</span> <%= student.program_name || '-' %></div>
+      <div><span class="font-semibold">Semester:</span> <%= semester %></div>
+    </div>
+
+    <table class="w-full text-sm border-collapse border border-gray-300 mb-6">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="border border-gray-300 px-3 py-2 text-left">Bil</th>
+          <th class="border border-gray-300 px-3 py-2 text-left">Kod</th>
+          <th class="border border-gray-300 px-3 py-2 text-left">Subjek</th>
+          <th class="border border-gray-300 px-3 py-2 text-center">Kredit</th>
+          <th class="border border-gray-300 px-3 py-2 text-center">Markah</th>
+          <th class="border border-gray-300 px-3 py-2 text-center">Gred</th>
+          <th class="border border-gray-300 px-3 py-2 text-center">Mata</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% grades.forEach((g, i) => { %>
+        <tr>
+          <td class="border border-gray-300 px-3 py-2"><%= i + 1 %></td>
+          <td class="border border-gray-300 px-3 py-2 font-mono"><%= g.subject_code %></td>
+          <td class="border border-gray-300 px-3 py-2"><%= g.subject_name %></td>
+          <td class="border border-gray-300 px-3 py-2 text-center"><%= g.credit %></td>
+          <td class="border border-gray-300 px-3 py-2 text-center"><%= g.total_mark.toFixed(1) %></td>
+          <td class="border border-gray-300 px-3 py-2 text-center font-bold"><%= g.grade %></td>
+          <td class="border border-gray-300 px-3 py-2 text-center"><%= g.grade_point.toFixed(2) %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <div class="flex justify-between items-center text-sm border-t border-gray-300 pt-4">
+      <div>
+        <p><span class="font-semibold">PNGS (GPA Semester):</span> <span class="text-xl font-bold text-adtec-700"><%= gpa %></span></p>
+        <p class="mt-1"><span class="font-semibold">PNGK (CGPA):</span> <span class="text-xl font-bold text-adtec-700"><%= student.cgpa ? student.cgpa.toFixed(2) : gpa %></span></p>
+      </div>
+      <div class="text-right text-xs text-gray-500">
+        <p>Tarikh Cetak: <%= new Date().toLocaleDateString('ms-MY') %></p>
+        <p class="mt-1">Dokumen rasmi ADTEC JTM</p>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-4 border-t border-gray-200 text-xs text-gray-500 text-center">
+      <p>Dokumen ini dijana secara automatik oleh Sistem Pengurusan Pelajar (SPP-ADTEC)</p>
+    </div>
+  </div>
+  <div class="text-center mt-4 no-print">
+    <button onclick="window.print()" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-print mr-2"></i>Cetak</button>
+    <a href="/student/grades" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm ml-2">Kembali</a>
+  </div>
+</body>
+</html>

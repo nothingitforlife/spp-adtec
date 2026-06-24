@@ -1,0 +1,25 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Kelas</h3>
+    <a href="/admin/classes/add" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50"><tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Kod</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Nama</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Program</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Semester</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Intake</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tindakan</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+          ${classes.map(c => '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30"><td class="py-3 px-4 font-mono text-xs font-bold">' + c.code + '</td><td class="py-3 px-4 font-medium text-gray-800 dark:text-white">' + c.name + '</td><td class="py-3 px-4 text-gray-500">' + (c.program_name||'-') + '</td><td class="py-3 px-4">' + (c.semester||'-') + '</td><td class="py-3 px-4">' + (c.intake||'-') + '</td><td class="py-3 px-4"><div class="flex gap-2"><a href="/admin/classes/edit/' + c.id + '" class="text-blue-500"><i class="fas fa-edit"></i></a><form method="POST" action="/admin/classes/delete/' + c.id + '" onsubmit="return confirm(\'Padam?\')"><button class="text-red-500"><i class="fas fa-trash"></i></button></form></div></td></tr>').join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+` }) %>

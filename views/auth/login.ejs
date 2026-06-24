@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | SPP-ADTEC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { adtec: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#1e40af',600:'#1e3a8a',700:'#1e3370',800:'#172554',900:'#0f172a' }}}}
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-adtec-800 via-adtec-600 to-adtec-500 flex items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl mb-4">
+        <i class="fas fa-graduation-cap text-4xl text-white"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-white">SPP-ADTEC</h1>
+      <p class="text-white/70 text-sm">Sistem Pengurusan Pelajar</p>
+      <p class="text-white/50 text-xs">ADTEC JTM Kampus Kuala Langat</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">Log Masuk</h2>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+      <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700 flex items-center gap-2">
+        <i class="fas fa-exclamation-circle"></i> <%= error %>
+      </div>
+      <% } %>
+
+      <form method="POST" action="/login">
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pengguna / NDP</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i class="fas fa-user"></i></span>
+            <input type="text" name="username" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-adtec-500 focus:border-transparent text-sm" placeholder="Masukkan NDP / ID Staff">
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Kata Laluan</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i class="fas fa-lock"></i></span>
+            <input type="password" name="password" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-adtec-500 focus:border-transparent text-sm" placeholder="Masukkan kata laluan">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-adtec-500 hover:bg-adtec-600 text-white py-2.5 rounded-lg font-medium text-sm transition-colors">
+          <i class="fas fa-sign-in-alt mr-2"></i> Log Masuk
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-gray-100">
+        <p class="text-xs text-gray-500 text-center">
+          <strong>Demo Akaun:</strong><br>
+          Admin: <code class="bg-gray-100 px-1 rounded">admin</code> /
+          Pelajar: <code class="bg-gray-100 px-1 rounded">S001</code> /
+          Pensyarah: <code class="bg-gray-100 px-1 rounded">L001</code><br>
+          Kata laluan: <code class="bg-gray-100 px-1 rounded">123456</code>
+        </p>
+      </div>
+    </div>
+
+    <p class="text-center text-white/50 text-xs mt-6">&copy; 2024 ADTEC JTM Kampus Kuala Langat</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <div class="bg-gradient-to-r from-adtec-500 to-adtec-700 rounded-xl p-6 text-white">
+    <h2 class="text-xl font-bold">Selamat Datang, ${currentUser.fullName}!</h2>
+    <p class="text-white/80 text-sm mt-1">Dashboard Pensyarah - ADTEC JTM Kampus Kuala Langat</p>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 uppercase">Kelas Saya</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${myClasses.length}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 uppercase">Subjek Diajar</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${mySubjects.length}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 uppercase">Jumlah Pelajar</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${totalStudents}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <p class="text-xs text-gray-500 uppercase">Kelas Hari Ini</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1">${todaySchedule.length}</p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-clock mr-2 text-adtec-500"></i>Jadual Hari Ini</h3>
+      <div class="space-y-2">
+        ${todaySchedule.length > 0 ? todaySchedule.map(s => '<div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg"><div class="text-center min-w-[60px]"><p class="text-xs font-bold text-adtec-500">' + s.start_time + '</p><p class="text-xs text-gray-400">' + s.end_time + '</p></div><div class="flex-1"><p class="text-sm font-medium text-gray-800 dark:text-white">' + (s.subject_name||'-') + '</p><p class="text-xs text-gray-500">' + (s.class_name||'-') + ' | ' + (s.room||'-') + '</p></div></div>').join('') : '<p class="text-sm text-gray-500 text-center py-6">Tiada kelas hari ini</p>'}
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+      <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-school mr-2 text-adtec-500"></i>Kelas Saya</h3>
+      <div class="space-y-2">
+        ${myClasses.map(c => '<a href="/lecturer/classes" class="block p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 transition"><p class="text-sm font-medium text-gray-800 dark:text-white">' + c.class_name + '</p><p class="text-xs text-gray-500">' + (c.program_name||'-') + '</p></a>').join('')}
+        ${myClasses.length === 0 ? '<p class="text-sm text-gray-500 text-center py-6">Tiada kelas ditetapkan</p>' : ''}
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+    <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-book mr-2 text-adtec-500"></i>Subjek Diajar</h3>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+      ${mySubjects.map(s => '<div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg"><div class="flex items-center justify-between mb-2"><span class="text-xs font-mono bg-adtec-100 text-adtec-700 px-2 py-0.5 rounded">' + s.code + '</span><span class="text-xs text-gray-500">' + s.credit + ' Kredit</span></div><p class="text-sm font-medium text-gray-800 dark:text-white">' + s.name + '</p><p class="text-xs text-gray-500 mt-1">' + s.class_name + '</p><div class="flex gap-2 mt-2"><a href="/lecturer/grades/' + s.class_subject_id + '" class="text-xs text-adtec-500 hover:underline"><i class="fas fa-edit"></i> Markah</a><a href="/lecturer/attendance/' + s.class_subject_id + '" class="text-xs text-adtec-500 hover:underline"><i class="fas fa-clipboard-check"></i> Kehadiran</a></div></div>').join('')}
+    </div>
+  </div>
+</div>
+` }) %>

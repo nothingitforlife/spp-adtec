@@ -1,0 +1,61 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6" x-data="{ grades: [] }" x-init="grades = ${JSON.stringify(students.map(s => ({ student_id: s.id, ndp: s.ndp, full_name: s.full_name, assignment: s.grade?.assignment||0, quiz: s.grade?.quiz||0, test: s.grade?.test||0, project: s.grade?.project||0, practical: s.grade?.practical||0, final_exam: s.grade?.final_exam||0 })))}">
+  <div class="flex items-center justify-between">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">${classSubject.subject_code} - ${classSubject.subject_name}</h3>
+      <p class="text-sm text-gray-500">${classSubject.class_name}</p>
+    </div>
+    <div class="flex gap-2">
+      <a href="/lecturer/reports/${classSubject.id}" class="inline-flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm"><i class="fas fa-chart-bar"></i> Laporan</a>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50">
+          <tr>
+            <th class="py-3 px-3 text-xs font-medium text-gray-500 uppercase sticky left-0 bg-gray-50 dark:bg-gray-700 z-10">Pelajar</th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Tugasan<br><span class="text-gray-400 font-normal">(10%)</span></th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Kuiz<br><span class="text-gray-400 font-normal">(10%)</span></th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Ujian<br><span class="text-gray-400 font-normal">(10%)</span></th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Projek<br><span class="text-gray-400 font-normal">(10%)</span></th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Amali<br><span class="text-gray-400 font-normal">(20%)</span></th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Final<br><span class="text-gray-400 font-normal">(40%)</span></th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Jumlah</th>
+            <th class="py-3 px-2 text-xs font-medium text-gray-500 uppercase">Gred</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="(g, idx) in grades" :key="g.student_id">
+            <tr class="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+              <td class="py-2 px-3 sticky left-0 bg-white dark:bg-gray-800 z-10">
+                <p class="text-xs font-mono text-gray-500" x-text="g.ndp"></p>
+                <p class="text-sm font-medium text-gray-800 dark:text-white" x-text="g.full_name"></p>
+              </td>
+              <td class="py-2 px-1"><input type="number" x-model="g.assignment" min="0" max="100" step="0.1" class="w-16 px-1 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-center dark:bg-gray-700 dark:text-white"></td>
+              <td class="py-2 px-1"><input type="number" x-model="g.quiz" min="0" max="100" step="0.1" class="w-16 px-1 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-center dark:bg-gray-700 dark:text-white"></td>
+              <td class="py-2 px-1"><input type="number" x-model="g.test" min="0" max="100" step="0.1" class="w-16 px-1 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-center dark:bg-gray-700 dark:text-white"></td>
+              <td class="py-2 px-1"><input type="number" x-model="g.project" min="0" max="100" step="0.1" class="w-16 px-1 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-center dark:bg-gray-700 dark:text-white"></td>
+              <td class="py-2 px-1"><input type="number" x-model="g.practical" min="0" max="100" step="0.1" class="w-16 px-1 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-center dark:bg-gray-700 dark:text-white"></td>
+              <td class="py-2 px-1"><input type="number" x-model="g.final_exam" min="0" max="100" step="0.1" class="w-16 px-1 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs text-center dark:bg-gray-700 dark:text-white"></td>
+              <td class="py-2 px-2 text-center">
+                <span class="text-sm font-bold" :class="(g.assignment*0.1+g.quiz*0.1+g.test*0.1+g.project*0.1+g.practical*0.2+g.final_exam*0.4)>=40?'text-green-600':'text-red-600'" x-text="(g.assignment*0.1+g.quiz*0.1+g.test*0.1+g.project*0.1+g.practical*0.2+g.final_exam*0.4).toFixed(1)"></span>
+              </td>
+              <td class="py-2 px-2 text-center">
+                <span class="px-2 py-0.5 rounded text-xs font-bold" :class="(() => { const t=g.assignment*0.1+g.quiz*0.1+g.test*0.1+g.project*0.1+g.practical*0.2+g.final_exam*0.4; return t>=80?'bg-green-100 text-green-700':t>=60?'bg-blue-100 text-blue-700':t>=40?'bg-yellow-100 text-yellow-700':'bg-red-100 text-red-700'; })()" x-text="(() => { const t=g.assignment*0.1+g.quiz*0.1+g.test*0.1+g.project*0.1+g.practical*0.2+g.final_exam*0.4; if(t>=90)return'A+';if(t>=80)return'A';if(t>=75)return'A-';if(t>=70)return'B+';if(t>=65)return'B';if(t>=60)return'B-';if(t>=55)return'C+';if(t>=50)return'C';if(t>=45)return'C-';if(t>=40)return'D';return'F'; })()"></span>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+    <div class="p-4 border-t border-gray-100 dark:border-gray-700">
+      <form method="POST" action="/lecturer/grades/${classSubject.id}/save">
+        <input type="hidden" name="students" :value="JSON.stringify(grades)">
+        <button type="submit" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-save mr-2"></i>Simpan Markah</button>
+      </form>
+    </div>
+  </div>
+</div>
+` }) %>

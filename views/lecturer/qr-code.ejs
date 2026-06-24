@@ -1,0 +1,22 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="max-w-lg mx-auto space-y-6">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 text-center">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">QR Kod Kehadiran</h3>
+    <p class="text-sm text-gray-500 mb-1">${classSubject.subject_code} - ${classSubject.subject_name}</p>
+    <p class="text-sm text-gray-500 mb-6">${today}</p>
+
+    <div class="inline-block p-4 bg-white rounded-xl border-2 border-gray-200 mb-4">
+      <img src="${qrImage}" alt="QR Code" class="w-64 h-64">
+    </div>
+
+    <p class="text-xs text-gray-500 mb-4">Pelajar boleh scan QR ini untuk menandakan kehadiran</p>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
+      <p class="text-xs font-mono text-gray-600 dark:text-gray-300 break-all">${qrData}</p>
+    </div>
+  </div>
+  <div class="flex gap-3 justify-center">
+    <a href="/lecturer/attendance/${classSubject.id}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm">Kembali</a>
+    <button onclick="window.print()" class="bg-adtec-500 hover:bg-adtec-600 text-white px-6 py-2 rounded-lg text-sm"><i class="fas fa-print mr-2"></i>Cetak</button>
+  </div>
+</div>
+` }) %>

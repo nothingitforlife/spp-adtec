@@ -1,0 +1,15 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Pengumuman</h3>
+    <a href="/admin/announcements/add" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  <div class="space-y-3">
+    ${announcements.map(a => {
+      const typeColors = {'Umum':'border-gray-200','Notis':'border-blue-200','Memo':'border-purple-200','Penting':'border-red-200','Kecemasan':'border-red-400'};
+      return '<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border ' + (typeColors[a.type]||'border-gray-200') + ' p-5"><div class="flex items-start justify-between"><div class="flex-1"><div class="flex items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-xs font-medium bg-adtec-100 text-adtec-700">' + a.type + '</span><span class="text-xs text-gray-400">' + (a.created_at||'').split('T')[0] + '</span><span class="text-xs text-gray-400">oleh ' + (a.author_name||'Admin') + '</span></div><h4 class="font-semibold text-gray-800 dark:text-white">' + a.title + '</h4><p class="text-sm text-gray-600 dark:text-gray-300 mt-1">' + (a.content||'').substring(0,200) + '</p></div><form method="POST" action="/admin/announcements/delete/' + a.id + '" onsubmit="return confirm(\'Padam?\')"><button class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button></form></div></div>';
+    }).join('')}
+    ${announcements.length === 0 ? '<div class="bg-white dark:bg-gray-800 rounded-xl p-8 text-center text-gray-500">Tiada pengumuman</div>' : ''}
+  </div>
+</div>
+` }) %>

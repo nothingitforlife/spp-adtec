@@ -1,0 +1,20 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-6">
+  <div class="bg-gradient-to-r from-adtec-500 to-adtec-700 rounded-xl p-6 text-white">
+    <h2 class="text-xl font-bold">Selamat Datang, ${currentUser.fullName}!</h2>
+    <p class="text-white/80 text-sm mt-1">Dashboard Penyelia - ADTEC JTM Kampus Kuala Langat</p>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+    <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-user-graduate mr-2 text-adtec-500"></i>Pelajar Diawasi (${students.length})</h3>
+    ${students.length > 0 ? '<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3">' + students.map(s => '<a href="/supervisor/students/' + s.id + '" class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 transition block"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-adtec-100 rounded-full flex items-center justify-center text-adtec-700 font-bold">' + (s.full_name||'?').charAt(0) + '</div><div><p class="text-sm font-medium text-gray-800 dark:text-white">' + (s.full_name||'-') + '</p><p class="text-xs text-gray-500">' + (s.ndp||'-') + '</p></div></div><div class="mt-3 grid grid-cols-2 gap-2"><div><p class="text-xs text-gray-500">PNGK</p><p class="text-sm font-bold ' + (s.cgpa >= 3 ? 'text-green-600' : s.cgpa >= 2 ? 'text-yellow-600' : 'text-red-600') + '">' + (s.cgpa ? s.cgpa.toFixed(2) : '-') + '</p></div><div><p class="text-xs text-gray-500">Semester</p><p class="text-sm font-bold text-gray-800 dark:text-white">' + (s.semester||'-') + '</p></div></div></a>').join('') + '</div>' : '<p class="text-sm text-gray-500 text-center py-8">Tiada pelajar ditugaskan. Sila hubungi pentadbir.</p>'}
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+    <h3 class="font-semibold text-gray-800 dark:text-white mb-4"><i class="fas fa-bullhorn mr-2 text-adtec-500"></i>Pengumuman</h3>
+    <div class="space-y-2">
+      ${announcements.length > 0 ? announcements.map(a => '<div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg"><p class="text-sm font-medium text-gray-800 dark:text-white">' + a.title + '</p><p class="text-xs text-gray-500 mt-1">' + (a.content||'').substring(0,150) + '</p><p class="text-xs text-gray-400 mt-1">' + (a.created_at||'').split('T')[0] + '</p></div>').join('') : '<p class="text-sm text-gray-500 text-center py-4">Tiada pengumuman</p>'}
+    </div>
+  </div>
+</div>
+` }) %>

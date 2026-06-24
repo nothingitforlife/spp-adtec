@@ -1,0 +1,26 @@
+<%- include('../layouts/main.ejs', { body: `
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Senarai Pensyarah</h3>
+    <a href="/admin/lecturers/add" class="inline-flex items-center gap-2 bg-adtec-500 hover:bg-adtec-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> Tambah Pensyarah</a>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-gray-700/50"><tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">ID Staff</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Nama</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Emel</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Jabatan</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Spesialisasi</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Tindakan</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+          ${lecturers.map(l => '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30"><td class="py-3 px-4 font-mono text-xs">' + (l.staff_id||'-') + '</td><td class="py-3 px-4 font-medium text-gray-800 dark:text-white">' + (l.full_name||'-') + '</td><td class="py-3 px-4 text-gray-500">' + (l.email||'-') + '</td><td class="py-3 px-4">' + (l.department||'-') + '</td><td class="py-3 px-4">' + (l.specialization||'-') + '</td><td class="py-3 px-4"><div class="flex gap-2"><a href="/admin/lecturers/edit/' + l.id + '" class="text-blue-500 hover:text-blue-700"><i class="fas fa-edit"></i></a><form method="POST" action="/admin/lecturers/delete/' + l.id + '" onsubmit="return confirm(\'Padam?\')"><button type="submit" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button></form></div></td></tr>').join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="p-4 border-t border-gray-100 dark:border-gray-700 text-sm text-gray-500">Jumlah: ${lecturers.length} pensyarah</div>
+  </div>
+</div>
+` }) %>
